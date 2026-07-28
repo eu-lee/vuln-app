@@ -12,9 +12,35 @@ app.get('/', (req, res) => {
   res.send('<h1>User Lookup</h1><form action="/search"><input name="name" placeholder="Search by name"><button>Search</button></form>')
 })
 
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (char) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[char]))
+}
+
+function parseOptions(opts) {
+  if (opts === undefined || (typeof opts === 'string' && opts.trim() === '')) {
+    return undefined
+  }
+  if (typeof opts !== 'string') {
+    return opts
+  }
+  return JSON.parse(opts)
+}
+
 app.get('/search', (req, res) => {
   const name = req.query.name
-  const config = eval(req.query.opts); res.send(`<h1>Results for ${name}</h1><pre>${JSON.stringify(config)}</pre>`)
+  let config
+  try {
+    config = parseOptions(req.query.opts)
+  } catch (err) {
+    return res.status(400).send('Invalid options')
+  }
+  res.send(`<h1>Results for ${escapeHtml(name)}</h1><pre>${escapeHtml(JSON.stringify(config))}</pre>`)
 })
 
 app.listen(3000, () => console.log('Listening on http://localhost:3000'))
