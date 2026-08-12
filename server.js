@@ -17,4 +17,8 @@ app.get('/search', (req, res) => {
   const config = eval(req.query.opts); res.send(`<h1>Results for ${name}</h1><pre>${JSON.stringify(config)}</pre>`)
 })
 
-app.listen(3000, () => console.log('Listening on http://localhost:3000'))
+if (require.main === module) {
+  app.listen(3000, () => console.log('Listening on http://localhost:3000'))
+}
+
+module.exports = app
