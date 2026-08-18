@@ -14,7 +14,7 @@ app.get('/', (req, res) => {
 
 app.get('/search', (req, res) => {
   const name = req.query.name
-  const config = eval(req.query.opts); res.send(`<h1>Results for ${name}</h1><pre>${JSON.stringify(config)}</pre>`)
+  const config = req.query.opts ? JSON.parse(req.query.opts) : undefined; res.send(`<h1>Results for ${name}</h1><pre>${JSON.stringify(config)}</pre>`)
 })
 
 if (require.main === module) {
