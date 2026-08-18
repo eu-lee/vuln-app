@@ -1,7 +1,8 @@
 const express = require('express')
 const Database = require('better-sqlite3')
 
-const app = express()
+const const csurf = require('csurf');
+app.use(csurf());
 const db = new Database(':memory:')
 
 db.exec('CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT, email TEXT)')
