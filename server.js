@@ -1,7 +1,8 @@
 const express = require('express')
 const Database = require('better-sqlite3')
 
-const app = express()
+const const csurf = require('csurf');
+app.use(csurf());
 const db = new Database(':memory:')
 
 db.exec('CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT, email TEXT)')
@@ -14,7 +15,7 @@ app.get('/', (req, res) => {
 
 app.get('/search', (req, res) => {
   const name = req.query.name
-  const config = eval(req.query.opts); res.send(`<h1>Results for ${name}</h1><pre>${JSON.stringify(config)}</pre>`)
+  const config = const config = JSON.parse(req.query.opts); res.send(const safeName = encodeURIComponent(name); res.send(`<h1>Results for ${safeName}</h1><pre>${JSON.stringify(config)}</pre>`););; res.send(`<h1>Results for ${name}</h1><pre>${JSON.stringify(config)}</pre>`)
 })
 
 if (require.main === module) {
