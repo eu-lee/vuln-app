@@ -14,7 +14,7 @@ app.get('/', (req, res) => {
 
 app.get('/search', (req, res) => {
   const name = req.query.name
-  const config = const config = JSON.parse(req.query.opts); res.send(`<h1>Results for ${name}</h1><pre>${JSON.stringify(config)}</pre>`);; res.send(`<h1>Results for ${name}</h1><pre>${JSON.stringify(config)}</pre>`)
+  const config = const config = JSON.parse(req.query.opts); res.send(const config = JSON.parse(req.query.opts); res.send(`<h1>Results for ${name}</h1><pre>${JSON.stringify(config, null, 2).replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre>`););; res.send(`<h1>Results for ${name}</h1><pre>${JSON.stringify(config)}</pre>`)
 })
 
 if (require.main === module) {
